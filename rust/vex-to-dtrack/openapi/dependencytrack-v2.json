@@ -322,26 +322,19 @@
             }
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "409": {
-            "$ref": "#/components/responses/generic-conflict-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -520,26 +513,19 @@
             "description": "Not Modified"
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -708,36 +694,22 @@
             }
           },
           "400": {
-            "description": "Mirror run cannot be started",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Mirror run cannot be started"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "409": {
-            "description": "A mirror run is already in progress",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "A mirror run is already in progress"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -1163,26 +1135,19 @@
             }
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "409": {
-            "$ref": "#/components/responses/generic-conflict-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -1254,26 +1219,19 @@
             "description": "Secret deleted"
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       },
@@ -1313,26 +1271,19 @@
             "description": "Not modified"
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -1432,19 +1383,19 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/invalid-request-error"
+            "description": "Error"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "409": {
-            "$ref": "#/components/responses/generic-conflict-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -1516,16 +1467,16 @@
             "description": "Service account deleted"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       },
@@ -1562,19 +1513,19 @@
             "description": "Service account updated"
           },
           "400": {
-            "$ref": "#/components/responses/invalid-request-error"
+            "description": "Error"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -1756,16 +1707,16 @@
             "description": "API key deleted"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -1944,16 +1895,16 @@
             "description": "Workload identity binding deleted"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2053,26 +2004,19 @@
             }
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "409": {
-            "$ref": "#/components/responses/generic-conflict-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2144,16 +2088,16 @@
             "description": "Workload identity provider deleted"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       },
@@ -2190,26 +2134,19 @@
             "description": "Workload identity provider updated"
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2427,29 +2364,22 @@
             "description": "Policy updated"
           },
           "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Bad Request"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "409": {
-            "$ref": "#/components/responses/generic-conflict-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       },
@@ -2477,16 +2407,16 @@
             "description": "Policy deleted"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2547,16 +2477,16 @@
             "description": "Bundle deleted"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2595,36 +2525,22 @@
             }
           },
           "400": {
-            "description": "Sync run cannot be started",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Sync run cannot be started"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "409": {
-            "description": "A sync run is already in progress",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "A sync run is already in progress"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2708,36 +2624,22 @@
             }
           },
           "400": {
-            "description": "Mirror run cannot be started",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "Mirror run cannot be started"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "409": {
-            "description": "A mirror run is already in progress",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/problem-details"
-                }
-              }
-            }
+            "description": "A mirror run is already in progress"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
@@ -2977,16 +2879,16 @@
             "description": "Task queue updated"
           },
           "401": {
-            "$ref": "#/components/responses/generic-unauthorized-error"
+            "description": "Error"
           },
           "403": {
-            "$ref": "#/components/responses/generic-forbidden-error"
+            "description": "Error"
           },
           "404": {
-            "$ref": "#/components/responses/generic-not-found-error"
+            "description": "Error"
           },
           "default": {
-            "$ref": "#/components/responses/generic-error"
+            "description": "Error"
           }
         }
       }
