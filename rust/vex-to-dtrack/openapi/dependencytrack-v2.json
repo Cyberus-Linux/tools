@@ -273,16 +273,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-sort-field-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -331,16 +324,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -536,16 +522,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/json-schema-validation-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -674,16 +653,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/json-schema-validation-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -738,7 +710,7 @@
           "400": {
             "description": "Mirror run cannot be started",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -757,7 +729,7 @@
           "409": {
             "description": "A mirror run is already in progress",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -881,7 +853,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/oauth-token-error"
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -889,7 +861,7 @@
           "503": {
             "description": "The grant cannot be processed because a dependency is unavailable, such as the keys to verify a subject token. Retrying later may succeed.",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -1078,16 +1050,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-sort-field-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -1200,16 +1165,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -1298,16 +1256,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -1364,16 +1315,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -1753,16 +1697,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -1951,19 +1888,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-cel-expression-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -2128,16 +2055,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -2272,16 +2192,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -2413,19 +2326,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-cel-expression-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -2526,19 +2429,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-cel-expression-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -2704,7 +2597,7 @@
           "400": {
             "description": "Sync run cannot be started",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -2723,7 +2616,7 @@
           "409": {
             "description": "A sync run is already in progress",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -2817,7 +2710,7 @@
           "400": {
             "description": "Mirror run cannot be started",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -2836,7 +2729,7 @@
           "409": {
             "description": "A mirror run is already in progress",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/problem-details"
                 }
@@ -3288,19 +3181,9 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "application/problem+json": {
+              "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/invalid-request-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/invalid-sort-field-problem-details"
-                    },
-                    {
-                      "$ref": "#/components/schemas/problem-details"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/problem-details"
                 }
               }
             }
@@ -3551,6 +3434,11 @@
             "type": "string",
             "description": "Reference URI that identifies the specific occurrence of the problem",
             "format": "uri-reference"
+          },
+          "errors": {
+            "type": "array",
+            "description": "Details of some problem types, e.g. CEL compilation errors.",
+            "items": {}
           }
         },
         "description": "An RFC 9457 problem object.",
@@ -6029,15 +5917,9 @@
       "generic-unauthorized-error": {
         "description": "Unauthorized",
         "content": {
-          "application/problem+json": {
+          "application/json": {
             "schema": {
               "$ref": "#/components/schemas/problem-details"
-            },
-            "example": {
-              "type": "about:blank",
-              "status": 401,
-              "title": "Unauthorized",
-              "detail": "Not authorized to access the requested resource."
             }
           }
         }
@@ -6045,15 +5927,9 @@
       "generic-forbidden-error": {
         "description": "Forbidden",
         "content": {
-          "application/problem+json": {
+          "application/json": {
             "schema": {
               "$ref": "#/components/schemas/problem-details"
-            },
-            "example": {
-              "type": "about:blank",
-              "status": 403,
-              "title": "Forbidden",
-              "detail": "Not permitted to access the requested resource."
             }
           }
         }
@@ -6061,7 +5937,7 @@
       "generic-error": {
         "description": "Unexpected error",
         "content": {
-          "application/problem+json": {
+          "application/json": {
             "schema": {
               "$ref": "#/components/schemas/problem-details"
             }
@@ -6071,15 +5947,9 @@
       "generic-conflict-error": {
         "description": "Forbidden",
         "content": {
-          "application/problem+json": {
+          "application/json": {
             "schema": {
               "$ref": "#/components/schemas/problem-details"
-            },
-            "example": {
-              "type": "about:blank",
-              "status": 409,
-              "title": "Conflict",
-              "detail": "The resource already exists."
             }
           }
         }
@@ -6087,15 +5957,9 @@
       "generic-not-found-error": {
         "description": "Not found",
         "content": {
-          "application/problem+json": {
+          "application/json": {
             "schema": {
               "$ref": "#/components/schemas/problem-details"
-            },
-            "example": {
-              "type": "about:blank",
-              "status": 404,
-              "title": "Not Found",
-              "detail": "The requested resource could not be found."
             }
           }
         }
@@ -6103,22 +5967,9 @@
       "invalid-request-error": {
         "description": "Bad request",
         "content": {
-          "application/problem+json": {
+          "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/invalid-request-problem-details"
-            },
-            "example": {
-              "type": "about:blank",
-              "status": 400,
-              "title": "Bad Request",
-              "detail": "The request could not be processed because it failed validation.",
-              "errors": [
-                {
-                  "path": "foo.bar",
-                  "value": "baz",
-                  "message": "Must be a number"
-                }
-              ]
+              "$ref": "#/components/schemas/problem-details"
             }
           }
         }
