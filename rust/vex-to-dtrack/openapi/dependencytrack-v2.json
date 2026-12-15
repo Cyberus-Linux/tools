@@ -2994,7 +2994,6 @@
             "schema": {
               "type": "array",
               "items": {
-                "pattern": "^[^=]+=.*$",
                 "type": "string"
               }
             }
@@ -3797,7 +3796,6 @@
         }
       },
       "secret-name": {
-        "pattern": "^[a-zA-Z0-9_-]{1,64}$",
         "type": "string",
         "example": "MY_SECRET"
       },
@@ -3873,7 +3871,6 @@
       },
       "service-account-name": {
         "maxLength": 59,
-        "pattern": "^(?![sS][vV][cC]:)[a-zA-Z0-9][a-zA-Z0-9+=,.:@_-]*$",
         "type": "string",
         "description": "The name of the service account, without the reserved `svc:` prefix.",
         "example": "ci-pipeline"
@@ -4017,7 +4014,6 @@
           },
           "subject": {
             "maxLength": 512,
-            "pattern": "^[^*]+(?:[:/]\\*)?$",
             "type": "string",
             "description": "The `sub` claim to match. A trailing `*` makes it a prefix match, whose prefix must not be empty and must end with `:` or `/`.",
             "example": "repo:acme/app:*"
@@ -4132,7 +4128,6 @@
       },
       "workload-identity-provider-name": {
         "maxLength": 63,
-        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
         "type": "string",
         "description": "The name of the workload identity provider.",
         "example": "github-actions"
@@ -5226,7 +5221,6 @@
           },
           "subject": {
             "maxLength": 512,
-            "pattern": "^[^*]+(?:[:/]\\*)?$",
             "type": "string",
             "description": "The `sub` claim the binding matches. A trailing `*` makes it a prefix match.",
             "example": "repo:acme/app:*"
