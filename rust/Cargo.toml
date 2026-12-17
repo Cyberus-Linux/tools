@@ -2,6 +2,12 @@
 resolver = "3"
 members = ["cyberus-dtrack-openapi", "vex-to-dtrack"]
 
+# Metadata shared by all crates.
+[workspace.package]
+edition = "2024"
+license = "EUPL-1.2"
+repository = "https://github.com/Cyberus-Linux/tools"
+
 # Dependencies used by more than one crate. Crates add the features they need.
 [workspace.dependencies]
 # Without default features, to avoid HTTP/2, charset and system-proxy support.

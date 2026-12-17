@@ -1,89 +1,117 @@
 # `vex-to-dtrack`
 
-Writes the statements of the VEX file published by the Cyberus Linux Security Tracker into a
-[Dependency-Track](https://dependencytrack.org/) 5 project:
+> [!WARNING]
+> This tool is work in progress. It will change as the format of the VEX file that we publish
+> evolves.
 
-- Vulnerabilities that affect a package (`exploitable`, `in_triage` or no
-  analysis) but that DTrack's analyzers didn't find are assigned to the
-  matching components.
-- Analyses become vulnerability policies, which DTrack applies itself whenever it
-  analyzes the project. The tool manages its own policies (author
-  `vex-to-dtrack`), and creates, updates and deletes them as needed.
+`vex-to-dtrack` brings the vulnerability assessments of the Cyberus Linux Security Tracker into
+your [Dependency-Track](https://dependencytrack.org/) (DTrack) 5 project.
 
-VEX components are matched to project components by PURL, ignoring the version.
-The project should therefore be built from the same nixpkgs revision as the VEX
-file. Statements that disagree for the same PURL (e.g. `python312` and
-`python313` both are `pkg:nix/python3`) are skipped.
+The Security Tracker publishes its assessments as a *VEX file*: statements such as "git is not
+affected by CVE-2024-52005" or "busybox is affected by CVE-2025-46394, an update is pending".
+`vex-to-dtrack` writes these statements into a DTrack project, so that its findings show what our
+security engineers found out.
 
-Running the tool twice changes nothing the second time. Without `--apply`, it
-only prints what it would change.
+## Quick start
+
+1. Get the VEX file of your Cyberus Linux release channel from the Security Tracker. If it is
+   compressed, decompress it.
+2. Create an API key in DTrack (see [API key](#api-key)) and set the environment:
+
+   ```
+   export DTRACK_URL=https://dtrack-api.example.com
+   export DTRACK_TOKEN=odt_...
+   ```
+
+   `DTRACK_URL` is the URL of the DTrack **API server**, not of the frontend. To find it, open
+   `https://<frontend>/static/config.json` and look at `API_BASE_URL`. If it is empty, the API
+   server has the same URL as the frontend. Leave out the `/api` path: the tool adds it.
+3. Look at what the tool would change. Without `--apply`, it changes nothing:
+
+   ```
+   nix run github:Cyberus-Linux/tools#vex-to-dtrack -- <PROJECT-UUID> vex.json
+   ```
+4. Apply the changes:
+
+   ```
+   nix run github:Cyberus-Linux/tools#vex-to-dtrack -- --apply <PROJECT-UUID> vex.json
+   ```
+
+Run the tool again whenever a new VEX file is published. A second run with the same VEX file
+changes nothing.
+
+## Requirements
+
+- **Dependency-Track 5.** The tool uses its v2 API.
+- **The same nixpkgs revision.** The tool matches packages by PURL and ignores versions. Build
+  the SBOM of your project from the same nixpkgs revision as the VEX file. Otherwise, statements
+  may be applied to package versions they weren't made for.
+- **An API key** with the permissions below.
+
+### API key
+
+The tool reads the API key from the `DTRACK_TOKEN` environment variable. The team of the key
+needs these permissions:
+
+- `VIEW_PORTFOLIO`
+- `VIEW_VULNERABILITY`
+- `VULNERABILITY_ANALYSIS`
+- `PORTFOLIO_MANAGEMENT` (or `PORTFOLIO_MANAGEMENT_UPDATE`)
+- `POLICY_MANAGEMENT`
+
+## Usage
 
 ```
-Write the statements of a VEX file into a Dependency-Track project
-
-Usage: vex-to-dtrack [OPTIONS] --dtrack-url <DTRACK_URL> <PROJECT> <VEX_FILE>
-
-Arguments:
-  <PROJECT>   The UUID of the Dependency-Track project
-  <VEX_FILE>  The VEX file, as published by the Cyberus Linux Security Tracker (uncompressed)
-
-Options:
-      --dtrack-url <DTRACK_URL>  The URL of the Dependency-Track API server (not the frontend) [env: DTRACK_URL=]
-      --apply                    Change the project. Without this, only print what would change
-  -v, --verbose...
-  -h, --help                     Print help
-  -V, --version                  Print version
-
-The API key is read from the DTRACK_TOKEN environment variable. Its team needs these permissions: VIEW_PORTFOLIO, VIEW_VULNERABILITY, VULNERABILITY_ANALYSIS, PORTFOLIO_MANAGEMENT (or PORTFOLIO_MANAGEMENT_UPDATE) and POLICY_MANAGEMENT.
+vex-to-dtrack [OPTIONS] --dtrack-url <DTRACK_URL> <PROJECT> <VEX_FILE>
 ```
 
-The API key is read from `DTRACK_TOKEN`. According to the API specifications,
-it needs the permissions `VIEW_PORTFOLIO`, `VIEW_VULNERABILITY`,
-`VULNERABILITY_ANALYSIS`, `PORTFOLIO_MANAGEMENT` (or `PORTFOLIO_MANAGEMENT_UPDATE`)
-and `POLICY_MANAGEMENT`.
+| Argument / option | Meaning |
+|---|---|
+| `<PROJECT>` | The UUID of the DTrack project. You find it in the URL of the project's page. |
+| `<VEX_FILE>` | The VEX file. |
+| `--dtrack-url <URL>` | The URL of the DTrack API server. Defaults to `$DTRACK_URL`. |
+| `--apply` | Change the project. Without it, the tool only prints what it would change. |
+| `-v`, `-vv` | Print more details, e.g. all affected findings instead of the first few. |
 
-To run it from this flake:
+## What the tool changes
 
-```
-nix run .#vex-to-dtrack -- --help
-```
+For every statement of the VEX file that concerns a component of your project, the tool:
 
-## Why this tool exists
+- **Adds missing findings.** If a vulnerability affects a package (or is still being assessed)
+  but DTrack didn't find it, the tool adds it as a finding.
+- **Creates vulnerability policies.** Each assessment becomes a DTrack vulnerability policy.
+  DTrack applies policies by itself whenever it analyzes the project, so they also cover new
+  SBOM uploads and findings that appear later. Policies never suppress findings.
 
-[Dependency-Track](https://dependencytrack.org/) (DTrack) is a web application that shows which
-known vulnerabilities affect a software project. You upload a list of the project's components
-(an SBOM), and DTrack looks up each component in public vulnerability databases. Every match
-becomes a *finding*, which someone then has to assess: does this really affect us, and what are we
-doing about it?
+The tool manages only its own policies: their author is `vex-to-dtrack` and their name starts with
+`vex-to-dtrack <PROJECT-UUID>`. It creates, updates and deletes them to match the VEX file, so
+withdrawn assessments disappear from DTrack too. After applying, it starts an analysis of the
+project, which applies the policies.
 
-For Cyberus Linux, our security engineers already make this assessment in our Security Tracker,
-for every package of a release channel. The tracker publishes their results as a *VEX file*: a list of statements such as "git is
-not affected by CVE-2024-52005" or "busybox is affected by CVE-2025-46394, an update is pending".
+In DTrack, the history of each finding shows which policy changed it.
 
-DTrack can import VEX files itself. `vex-to-dtrack` exists because that import doesn't handle certain cases and also is pretty opaque when some things need action:
+## Warnings
 
-- **The import can't add vulnerabilities.** DTrack can only find vulnerabilities that come via the official feeds. Sometimes our security engineers find additional vulnerabilities.
-- **The import can't add findings.** Even if DTrack knows about a vulnerability, it sometimes can't make the connection to a project (a finding). This tool adds findings to projects that our security engineers know affect the project. This can uncover hundreds of issues alone depending on how well DTrack understood the initial SBOM.
-- **An import is a one-time update; the tool's statements keep working.** The tool turns each
-  statement into a DTrack *vulnerability policy*: a rule that DTrack applies by itself whenever it
-  analyzes the project, including after a new SBOM upload and for findings that appear later.
-- **Statements can be withdrawn.** When our security engineers revise an assessment, the next run updates or deletes the policy, and DTrack updates the finding. An import can only add statements, never take them back.
-- **It doesn't depend on which name DTrack uses for a vulnerability.** The same vulnerability often has several IDs (e.g. a CVE and a GitHub advisory). The policies match all of them.
-- **Changes are visible and traceable.** Without `--apply`, the tool only prints what it would change. In DTrack, every finding's history shows which policy changed it. 
-- **Changes that can't be applied leave actionable warnings.** Instead of being silently ignored, anything we cannot annotate will be visible in the tool's log.
+The tool warns about statements it can't apply, and why. It also lists findings
+of DTrack that the VEX file doesn't mention. These keep whatever analysis they
+have in DTrack.
 
-## Open issues
+## Why not DTrack's own VEX import?
 
-Known problems from the code review that are not fixed yet.
+DTrack can import VEX files itself, but the import:
 
-### Statements are applied to attributes they don't cover
+- can't add vulnerabilities that DTrack's own analysis didn't find,
+- applies the statements once, instead of to future findings too,
+- can't withdraw a statement when an assessment changes,
+- only matches the vulnerability identifier that DTrack happens to use. The tool's policies
+  match all identifiers of a vulnerability, e.g. both its CVE and its GitHub advisory,
+- silently ignores what it can't apply.
 
-Several Nixpkgs attributes can have the same versionless PURL, e.g. `go_1_25`, `go_1_26` and
-`go_1_27` are all `pkg:nix/go`. The tool groups statements by PURL and skips a group when its
-attributes *disagree* (`Statement::conflicting`). It doesn't notice when only *some* of the
-attributes have a statement at all: a CVE tracked only for `go_1_25` is applied to every Go
-component in the project, including versions the tracker never said are affected.
+## Known limitations
 
-### Manual assessments are overwritten.
-
- A policy wins over an analysis someone set by hand in DTrack.
+- **Statements can apply to more package versions than intended.** If the VEX file only has a
+  statement for one of several attributes with the same PURL (e.g. only for `go_1_25`, but not for
+  `go_1_26`), the tool applies it to all of them.
+- **Manual assessments are overwritten.** A policy of the tool wins over an analysis that someone
+  set by hand in DTrack. Don't edit the tool's policies by hand either: the next run overwrites
+  them.

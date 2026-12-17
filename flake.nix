@@ -24,6 +24,7 @@
       ];
 
       imports = [
+        ./flake-modules/default-app.nix
         ./flake-modules/nix-style.nix
         ./flake-modules/rust.nix
       ];

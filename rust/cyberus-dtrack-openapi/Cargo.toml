@@ -1,7 +1,10 @@
 [package]
 name = "cyberus-dtrack-openapi"
 version = "0.1.0"
-edition = "2024"
+description = "A client for the Dependency-Track 5 v2 API, generated from its OpenAPI specification"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 progenitor = "0.17.1"

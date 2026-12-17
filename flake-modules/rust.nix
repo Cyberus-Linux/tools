@@ -1,11 +1,19 @@
 # The Rust workspace in rust/: packages, rustfmt and clippy.
 {
   perSystem =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      vexToDtrack = (lib.importTOML ../rust/vex-to-dtrack/Cargo.toml).package;
+    in
     {
       packages.vex-to-dtrack = pkgs.rustPlatform.buildRustPackage {
-        pname = "vex-to-dtrack";
-        version = "0.1.0";
+        pname = vexToDtrack.name;
+        inherit (vexToDtrack) version;
 
         src = ../rust;
         cargoLock.lockFile = ../rust/Cargo.lock;
@@ -23,7 +31,12 @@
           "vex-to-dtrack"
         ];
 
-        meta.mainProgram = "vex-to-dtrack";
+        meta = {
+          inherit (vexToDtrack) description;
+          homepage = "https://github.com/Cyberus-Linux/tools";
+          license = lib.licenses.eupl12;
+          mainProgram = "vex-to-dtrack";
+        };
       };
 
       # Clippy needs the crate dependencies, which the pre-commit check can't fetch. Reuse

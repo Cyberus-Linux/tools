@@ -1,7 +1,11 @@
 [package]
 name = "vex-to-dtrack"
 version = "0.1.0"
-edition = "2024"
+description = "Writes the statements of the Cyberus Linux VEX file into a Dependency-Track project"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
 
 [dependencies]
 anyhow = "1.0.102"
