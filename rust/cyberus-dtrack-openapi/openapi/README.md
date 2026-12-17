@@ -21,6 +21,6 @@ In this document, we try to keep track where the specifications come from and wh
 
 ## DTrack
 
-`dependencytrack-v2.json` is the specification of the Dependency-Track 5 **v2 API**, which the API server serves at `/api/v2/openapi.yaml`. We imported version 5.2.1. The v1 API is not covered; the few v1 calls we need are written by hand in `src/dtrack/mod.rs`.
+`dependencytrack-v2.json` is the specification of the Dependency-Track 5 **v2 API**, which the API server serves at `/api/v2/openapi.yaml`. We imported version 5.2.1. The v1 API is not covered; the few v1 calls we need are written by hand in `vex-to-dtrack/src/dtrack.rs`.
 
 The specification was first imported unchanged (only converted from YAML to JSON). Each of the following changes is a separate commit, whose message contains the `jq` command that made it, so `git log -- dependencytrack-v2.json` shows all manual edits.

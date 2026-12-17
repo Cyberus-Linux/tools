@@ -7,7 +7,7 @@
 ///
 /// Not terribly convenient, but since the high-level API is not complete, users
 /// need it occasionally.
-pub mod openapi;
+pub use cyberus_dtrack_openapi as openapi;
 
 use std::collections::BTreeSet;
 
