@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["vex-to-dtrack"]
+
+[profile.release]
+# Keep the integer overflow checks of debug builds. The Nix build also runs the tests
+# with this profile.
+overflow-checks = true

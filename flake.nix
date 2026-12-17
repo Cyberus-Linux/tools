@@ -25,6 +25,7 @@
 
       imports = [
         ./flake-modules/nix-style.nix
+        ./flake-modules/rust.nix
       ];
     };
 }
